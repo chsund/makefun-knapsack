@@ -1,5 +1,5 @@
 from bisect import bisect_right
-from os import environ, listdir
+from os import chmod, environ, listdir, makedirs
 from os.path import join
 
 
@@ -105,8 +105,8 @@ def solve_case(numbers, count, capacity):
 
 
 def main():
-    input_dir = environ.get("KNAPSACK_INPUT_DIR", "/input")
-    output_dir = environ.get("KNAPSACK_OUTPUT_DIR", "/output")
+    input_dir = environ.get("MAKEFUN_INPUT_DIR", "/input")
+    output_dir = environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     filename = next(name for name in listdir(input_dir) if name.endswith(".in"))
     with open(join(input_dir, filename), "rb") as source:
         numbers = map(int, source.read().split())
@@ -115,8 +115,11 @@ def main():
     for _ in range(next(numbers)):
         count, capacity = next(numbers), next(numbers)
         answers.append(str(solve_case(numbers, count, capacity)))
-    with open(join(output_dir, filename[:-3] + ".out"), "w", encoding="ascii") as sink:
+    makedirs(output_dir, exist_ok=True)
+    output_path = join(output_dir, filename[:-3] + ".out")
+    with open(output_path, "w", encoding="ascii") as sink:
         sink.write("\n".join(answers) + "\n")
+    chmod(output_path, 0o644)
 
 
 if __name__ == "__main__":
